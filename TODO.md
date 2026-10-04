@@ -1,0 +1,22 @@
+# Pendientes para la práctica
+
+- [x] Sustituir la selección de SpaceRage por siete recursos de Spaceship Shooter Environment (CC0).
+- [x] Acreditar a Ansimuz y enlazar la página original en `CREDITS.md`.
+- [ ] Acreditar el paquete también en el README final.
+- [x] Renombrar el juego, textos del HUD y proyecto; quitar las referencias a Enterprise y Borg de las escenas activas.
+- [x] Pasar escenas a `scenes/` y scripts a `scripts/`, y actualizar rutas. Falta validación en el editor de Godot.
+- [x] Cambiar los sprites de `Player` y `Mob` por los de Ansimuz y configurar cuadros, tamaños y colisiones iniciales.
+- [x] Sustituir el fondo actual por color oscuro. Las estrellas decorativas siguen siendo opcionales.
+- [x] Implementar el pulso de emergencia con tecla Espacio, radio de 120 px, recarga de 8 s y 2 puntos por mob destruido.
+- [x] Mostrar en HUD el estado del pulso y reiniciarlo junto al score.
+- [ ] Abrir el proyecto en Godot y verificar que las escenas nuevas importan y ejecutan sin errores; no hay ejecutable de Godot disponible en este entorno.
+- [ ] Añadir vida máxima de 3, daño de 1 por choque, 1 segundo de gracia y fin de partida al llegar a 0.
+- [ ] Añadir regeneración de 1 vida cada 15 segundos cuando falte vida; reiniciar el contador tras daño o curación.
+- [x] Crear escena visual `Powerup` con `assets/powerups/power-up.png`, sin colisión activa por ahora.
+- [ ] Activar el powerup cada 60 segundos en una posición aleatoria segura, sin duplicados.
+- [ ] Al recoger el powerup, restaurar 3/3 de vida y activar 10 segundos de inmunidad.
+- [ ] Mostrar barra de vida e inmunidad en HUD; reiniciar todos sus estados y temporizadores en partida nueva.
+- [ ] Probar movimiento diagonal, choques repetidos, regeneración, aparición y recogida del powerup, expiración de inmunidad, eliminación de mobs y reinicio.
+- [x] Crear `README.md` con instrucciones de ejecución, controles, mecánica actual y créditos de assets.
+- [ ] Configurar preset de exportación, exportar ejecutable funcional a `build/` y probarlo fuera del editor.
+- [ ] Grabar y editar video de máximo 1 minuto mostrando inicio, movimiento, mobs, score, pulso, barra de vida y powerup; subir repositorio público y publicar el video en el grupo.

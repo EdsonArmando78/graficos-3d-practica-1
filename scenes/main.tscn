@@ -1,0 +1,69 @@
+[gd_scene load_steps=8 format=3 uid="uid://bobl0gafkb31y"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/mob.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4"]
+[ext_resource type="AudioStream" uid="uid://bx3ud4btx5bjw" path="res://assets/audio/spaceship-shooter.ogg" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/powerup.tscn" id="6"]
+[ext_resource type="Script" path="res://scripts/starfield.gd" id="7"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1")
+mob_scene = ExtResource("2")
+powerup_scene = ExtResource("6")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 480.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.025, 0.045, 0.11, 1)
+
+[node name="Starfield" type="Node2D" parent="."]
+script = ExtResource("7")
+
+[node name="Player" parent="." instance=ExtResource("3")]
+
+[node name="PulseRing" type="Line2D" parent="."]
+visible = false
+width = 3.0
+default_color = Color(0.3, 0.9, 1, 0.85)
+
+[node name="MobTimer" type="Timer" parent="."]
+wait_time = 0.8
+
+[node name="ScoreTimer" type="Timer" parent="."]
+
+[node name="StartTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="RegenTimer" type="Timer" parent="."]
+wait_time = 15.0
+one_shot = true
+
+[node name="PowerupTimer" type="Timer" parent="."]
+wait_time = 60.0
+
+[node name="ImmunityTimer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="."]
+position = Vector2(240, 450)
+
+[node name="MobPath" type="Path2D" parent="."]
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath"]
+
+[node name="HUD" parent="." instance=ExtResource("4")]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5")
+volume_db = -12.0
+
+[connection signal="hit" from="Player" to="." method="game_over"]
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="_on_hud_start_game"]
