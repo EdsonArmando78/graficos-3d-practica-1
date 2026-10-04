@@ -1,6 +1,4 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
-
-# Archivo local opcional de trabajo; el juego no depende de él.
-/asset_archive/
+/build/
