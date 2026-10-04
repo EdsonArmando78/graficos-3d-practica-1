@@ -1,18 +1,19 @@
-# Campo de escombros
+# Campo de escombros 2.0
 
 Juego 2D en Godot basado en el tutorial oficial [Your first 2D game](https://docs.godotengine.org/en/stable/getting_started/first_2d_game/index.html). Pilota una nave de rescate, esquiva naves enemigas y gana un punto por cada segundo de supervivencia.
 
 ## Estado actual
 
-El juego base incluye las escenas `Player`, `Mob`, `HUD` y `Main`, aparición aleatoria de enemigos, colisión que termina la partida, puntaje, reinicio y un pulso de emergencia que elimina enemigos cercanos. El pulso suma dos puntos por enemigo y tarda ocho segundos en recargarse. El fondo tiene estrellas en movimiento y la música se repite.
+El juego incluye las escenas `Player`, `Mob`, `HUD` y `Main`, aparición aleatoria de enemigos, puntaje y reinicio. La nave tiene **3 puntos de vida**: cada choque quita uno y concede un segundo de gracia; al llegar a cero termina la partida. Mientras falte vida, se recupera un punto cada 15 segundos. Una cápsula aparece cada 60 segundos de juego activo, solo una a la vez: recogerla restaura toda la vida y concede 10 segundos de inmunidad. La barra y la cuenta regresiva muestran ambos estados.
 
-La barra de vida y la escena `Powerup` están **preparadas pero inactivas**. El siguiente paso es implementar tres puntos de vida, regeneración cada 15 segundos, aparición de la cápsula cada 60 segundos y diez segundos de inmunidad al recogerla. Hasta entonces, un choque termina la partida.
+El pulso elimina enemigos a 120 px, suma dos puntos por enemigo y tarda ocho segundos en recargarse. La dificultad aumenta con el puntaje: hasta los 100 puntos, el intervalo entre enemigos baja de 0,8 a 0,38 segundos y su velocidad aumenta hasta un 60 %. El fondo tiene estrellas en movimiento y la música se repite.
 
 ## Controles
 
 - Flechas: mover y orientar la nave.
 - Entrar o Espacio: comenzar o reiniciar cuando se muestra **Iniciar**; el botón recibe el foco automáticamente.
 - Espacio durante la partida: pulso de emergencia. Soltar Espacio tras iniciar antes de volver a pulsarlo para usar el pulso.
+- Esc o Entrar durante la partida: pausar y reanudar. La pausa detiene enemigos, temporizadores y música.
 
 ## Abrir el proyecto
 

@@ -43,7 +43,7 @@ Main (Node)
 ├── Player (Area2D, escena instanciada)
 ├── MobPath / MobSpawnLocation
 ├── MobTimer / ScoreTimer / StartTimer
-├── RegenTimer / PowerupTimer / ImmunityTimer
+├── RegenTimer / PowerupTimer / ImmunityTimer / HitGraceTimer
 ├── PulseVisual (Node2D o dibujo del Player)
 ├── Powerup (Area2D, escena instanciada cuando corresponde)
 └── HUD (CanvasLayer, escena instanciada)
@@ -59,10 +59,10 @@ Mob (RigidBody2D, escena instanciada por Main)
 - `Mob` elige una de tres clases visuales al aparecer y se elimina al salir de pantalla.
 - `Powerup` detecta cuando entra el jugador y emite `collected` antes de eliminarse.
 - `HUD` emite `start_game` y muestra puntaje, vida, mensaje final, recarga del pulso e inmunidad.
-- Señales principales: `Player.hit → Main.take_damage`, `HUD.start_game → Main.new_game`, `MobTimer.timeout → Main.spawn_mob`, `ScoreTimer.timeout → Main.add_score`, `Powerup.collected → Main.restore_health_and_grant_immunity`. `Main.take_damage` llama `game_over` solo al llegar a cero.
+- Señales principales: `Player.hit → Main._on_player_hit`, `HUD.start_game → Main.new_game`, `MobTimer.timeout → Main._on_mob_timer_timeout`, `ScoreTimer.timeout → Main._on_score_timer_timeout`, `Powerup.collected → Main._on_powerup_collected`. `_on_player_hit` llama `game_over` solo al llegar a cero.
 
 ## Alcance de entrega
 
-El proyecto activo ya tiene `project.godot`, las escenas `Player`, `Mob`, `HUD` y `Main` en `scenes/`, scripts en `scripts/` y recursos de Ansimuz en `assets/`. Están implementados el movimiento, la aparición de mobs, el puntaje y el pulso; falta verificarlos ejecutando Godot. La escena `Powerup`, los temporizadores de regeneración, aparición e inmunidad, y los controles visuales de vida están preparados pero inactivos. El trabajo pendiente es implementar esas reglas, validar en el editor de Godot y exportar. Las carpetas `build/`, el video y la publicación de GamePlay son entregables posteriores.
+El proyecto 2.0 tiene `project.godot`, las escenas `Player`, `Mob`, `HUD` y `Main` en `scenes/`, scripts en `scripts/` y recursos de Ansimuz en `assets/`. Están implementados movimiento, aparición de mobs, puntaje, pulso, vida, regeneración, cápsula e inmunidad. La frecuencia y velocidad de los enemigos aumentan gradualmente hasta los 100 puntos. Falta verificarlos ejecutando Godot y exportar. Las carpetas `build/`, el video y la publicación de GamePlay son entregables posteriores.
 
 Video sugerido de **hasta 60 segundos**: pantalla inicial, movimiento, aparición de mobs, score, uso del pulso y al menos un golpe que reduzca la barra. La regeneración de 15 segundos puede mostrarse en la misma toma. Como la cápsula aparece a los 60 segundos, grabar una partida más larga y editar un clip final de menos de un minuto que incluya su aparición, recogida e inmunidad. Mostrar el ejecutable exportado, no solo el editor.

@@ -6,6 +6,9 @@ signal hit
 
 const SHIP_SHEET := preload("res://assets/ships/player/ship.png")
 var active := false
+var immune := false
+var grace := false
+var blink_elapsed := 0.0
 
 func _ready() -> void:
 	var frames := SpriteFrames.new()
@@ -29,6 +32,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not active:
 		return
+	blink_elapsed += delta
+	if immune:
+		$AnimatedSprite2D.modulate = Color(0.45, 1.0, 1.0, 0.8)
+	elif grace:
+		$AnimatedSprite2D.modulate = Color(1.0, 1.0, 1.0, 0.35 if fmod(blink_elapsed, 0.18) < 0.09 else 1.0)
+	else:
+		$AnimatedSprite2D.modulate = Color.WHITE
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	position += direction * speed * delta
 	position = position.clamp(Vector2(18, 24), get_viewport_rect().size - Vector2(18, 24))
@@ -48,14 +58,23 @@ func start(at_position: Vector2) -> void:
 	$AnimatedSprite2D.rotation = 0.0
 	$AnimatedSprite2D.animation = "center"
 	active = true
+	set_protection(false, false)
 	show()
 	$CollisionShape2D.set_deferred("disabled", false)
 
 func stop() -> void:
 	active = false
+	set_protection(false, false)
 	$CollisionShape2D.set_deferred("disabled", true)
 	hide()
 
-func _on_body_entered(_body: Node2D) -> void:
+func set_protection(immunity_active: bool, grace_active: bool) -> void:
+	immune = immunity_active
+	grace = grace_active
+	blink_elapsed = 0.0
+	if not immune and not grace:
+		$AnimatedSprite2D.modulate = Color.WHITE
+
+func _on_body_entered(body: Node2D) -> void:
 	if active:
-		hit.emit()
+		hit.emit(body)
